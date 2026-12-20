@@ -1,0 +1,28 @@
+{
+  "title": "Lampa pouliční",
+  "section": "zeleznice",
+  "scale": "h0",
+  "tags": [
+    "lighting"
+  ],
+  "summary": "Pouliční lampa s osvětlením přes optické vlákno — výměna LED bez demontáže celé lampy.",
+  "description": "Pouliční lampa, jejíž osvětlení je realizováno pomocí optického vlákna připojeného na LED diodu.\n\nDíky tomu je v případě ukončení životnosti LED diody, nebo výměna za jinou barvu, jednoduchou záležitostí — bez nutnosti měnit celou lampu.\n\nTisknuté z PLA — vhodné pro přebarvení dle okolního prostředí (šedá, zelená, žlutá apod.).\n\nZajímá vás osvětlení celého kolejiště? U větší objednávky rádi domluvíme cenu.",
+  "meta_description": "Pouliční lampa s osvětlením pomocí optického vlákna na LED diodě. Pro modelovou železnici H0 1:87.",
+  "price": "",
+  "price_note": "",
+  "variants": [
+    {
+      "group": "",
+      "items": [
+        {
+          "name": "Lampa pouliční s optickým vláknem a LED",
+          "price": "",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
+  "photos": [],
+  "published": true,
+  "order": 5
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Svodidla",
+  "section": "zeleznice",
+  "scale": "tt",
+  "tags": [
+    "infrastructure"
+  ],
+  "summary": "Ocelová svodidla pro silnice, dálnice nebo průmyslové areály. Vhodná pro dělení jízdních pruhů, okraje vozovky nebo přejezdy. Tisknuté z PLA, vhodné pro přebarvení.",
+  "description": "Ocelová svodidla pro silnice, dálnice nebo průmyslové areály. Vhodná pro dělení jízdních pruhů, okraje vozovky nebo přejezdy.\n\nTisknuté z PLA, vhodné pro přebarvení.\n\nPři větším odběru rádi nabídneme množstevní slevu.",
+  "meta_description": "3D tisknutá svodidla pro modelovou železnici TT 1:120. Vhodná pro silnice, dálnice nebo průmyslové areály.",
+  "price": "",
+  "price_note": "",
+  "variants": [
+    {
+      "group": "",
+      "items": [
+        {
+          "name": "Svodidla",
+          "price": "",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/tt-008-1.jpg",
+    "/media/products/tt-008-2.jpg",
+    "/media/products/tt-008-3.jpg",
+    "/media/products/tt-008-4.jpg",
+    "/media/products/tt-008-5.jpg",
+    "/media/products/tt-008-6.jpg",
+    "/media/products/tt-008-7.jpg"
+  ],
+  "published": true,
+  "order": 13
+}

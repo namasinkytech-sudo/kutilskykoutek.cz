@@ -1,0 +1,31 @@
+{
+  "title": "Tunelový portál",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "infrastructure"
+  ],
+  "summary": "Tunelový portál pro skalní průjezdy, horské tratě nebo podchody pod silnicemi. Tisknuté z PLA, vhodné pro přebarvení a detailování kamene.",
+  "description": "Tunelový portál pro skalní průjezdy, horské tratě nebo podchody pod silnicemi.\n\nTisknuté z PLA, vhodné pro přebarvení a detailování kamene.\n\nPři větším odběru rádi nabídneme množstevní slevu.",
+  "meta_description": "3D tisknutý tunelový portál pro modelovou železnici N 1:160. Vhodný pro skalní průjezdy a horské tratě.",
+  "price": "80",
+  "price_note": "za 2 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "2 ks",
+          "price": "80",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/n-009-1.jpg",
+    "/media/products/n-009-2.jpg"
+  ],
+  "published": true,
+  "order": 22
+}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block description %}{{ p.meta_description or p.summary }}{% endblock %}
+{% block og_image %}{% if p.cover %}<meta property="og:image" content="{{ base_url }}{{ p.cover.large }}">{% endif %}{% endblock %}
+{% block content %}
+<article class="product-detail">
+  <div class="product-header">
+    <h1 class="product-title">{{ p.title }}</h1>
+    {% if p.scale_obj %}<span class="product-scale">{{ p.scale_obj.title }} · {{ p.scale_obj.ratio }}</span>{% endif %}
+  </div>
+
+  {% if p.tags %}<div class="product-tags">{% for t in p.tags %}<span class="tag">{{ tags[t][1] }} {{ tags[t][0] }}</span>{% endfor %}</div>{% endif %}
+
+  {% if p.images %}
+  <img class="product-main-img" src="{{ p.images[0].large }}" alt="{{ p.title }}" data-index="0">
+  {% if p.images|length > 1 %}
+  <div class="product-gallery">
+    {% for im in p.images %}<img src="{{ im.thumb }}" alt="{{ p.title }} – foto {{ loop.index }}" data-index="{{ loop.index0 }}" loading="lazy">{% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="product-main-placeholder">Fotka bude doplněna</div>
+  {% endif %}
+
+  <div class="product-desc">
+    {% for para in p.paragraphs %}<p>{{ para }}</p>{% else %}<p>{{ p.summary }}</p>{% endfor %}
+  </div>
+
+  {% if p.variants %}
+  <div>
+    <h2 class="variants-title">Varianty a ceny</h2>
+    {% for g in p.variants %}
+    <div class="variants-group">
+      {% if g.group %}<div class="variants-group__label">{{ g.group }}</div>{% endif %}
+      {% for it in g['items'] %}
+      <div class="variant-row">
+        <div class="variant-name">{{ it.name }}</div>
+        <div class="variant-price">{{ it.price_text or 'na dotaz' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% elif p.price_text %}
+  <p class="product-price-single">{{ p.price_text }} <small>{{ p.price_note_text }}</small></p>
+  {% endif %}
+
+  <div class="product-cta">
+    <a href="{{ p.mailto }}" class="btn-inquire">Poptat{% if p.scale_obj %} ({{ p.scale_obj.title }}){% endif %} →</a>
+    <p class="product-cta__note">Otevře e-mail s předvyplněným názvem výrobku{% if p.scale_obj %} a měřítkem {{ p.scale_obj.title }}{% endif %}.</p>
+  </div>
+</article>
+
+{% if p.images %}
+<script type="application/json" id="gallery-data">{{ p.images|map(attribute='large')|list|tojson }}</script>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if p.images %}<script src="/static/js/gallery.js"></script>{% endif %}{% endblock %}

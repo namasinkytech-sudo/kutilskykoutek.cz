@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <p class="page-header__eyebrow">{{ site.title }}</p>
+  <h1 class="page-header__title">O <span>nás</span></h1>
+</div>
+<section class="about-section">
+  <div class="about-content">
+    {% for para in site.about.split('\n\n') %}<p>{{ para }}</p>{% endfor %}
+  </div>
+  <div class="contact-card">
+    <div class="contact-item"><span class="contact-label">Místo</span><span class="contact-value">{{ site.location }}</span></div>
+    <div class="contact-item"><span class="contact-label">E-mail</span><a href="mailto:{{ site.email }}" class="contact-value contact-link">{{ site.email }}</a></div>
+  </div>
+</section>
+{% endblock %}

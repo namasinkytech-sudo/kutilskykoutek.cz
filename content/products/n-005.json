@@ -1,0 +1,33 @@
+{
+  "title": "Europaleta",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "props"
+  ],
+  "summary": "Perfektní doplněk nákladišť, skladů a výrobních hal. Různě poskládané a natočené působí na kolejišti přirozeně.",
+  "description": "Europalety — perfektní doplněk nákladišť, skladů nebo výrobních hal. Různě poskládané a natočené působí na kolejišti přirozeně.\n\nDodávka po 10 nebo 20 ks. Tisknuté z PLA.\n\nOdebíráte pravidelně nebo ve větším množství? Rádi se domluvíme na ceně.",
+  "meta_description": "Europalety pro modelovou železnici N 1:160. Dodávka po 10 nebo 20 ks.",
+  "price": "",
+  "price_note": "",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "10 ks",
+          "price": "",
+          "unit": "balení"
+        },
+        {
+          "name": "20 ks",
+          "price": "",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [],
+  "published": true,
+  "order": 19
+}

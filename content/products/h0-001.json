@@ -1,0 +1,58 @@
+{
+  "title": "Stavební buňky",
+  "section": "zeleznice",
+  "scale": "h0",
+  "tags": [
+    "buildings"
+  ],
+  "summary": "Modulární buňky v patrové nebo přízemní variantě — ideální pro staveniště nebo zázemí nádraží. S možností osvětlení interiéru.",
+  "description": "Modulární stavební buňky s možností sestavit na výšku jako patrový model (přízemí + 1. patro), nebo pouze jako přízemí.\n\nDodávají se ve standardní modré barvě. Na vyžádání je možná jiná barva. Buňky jsou konstruovány s možností případného osvětlení interiéru.\n\nTisknuté z PLA — vhodné pro případné přebarvení nebo dolepení detailů.\n\nPři odběru většího množství se rádi domluvíme na množstevní slevě.",
+  "meta_description": "Modulární stavební buňky pro modelovou železnici H0. Patrové i přízemní provedení, s osvětlením nebo jako stavebnice.",
+  "price": "",
+  "price_note": "",
+  "variants": [
+    {
+      "group": "Patrové provedení (přízemí + 1. patro) — 3 ks + 3 ks",
+      "items": [
+        {
+          "name": "Sestavený model – lepený, bez osvětlení",
+          "price": "",
+          "unit": "sada"
+        },
+        {
+          "name": "Sestavený model – lepený, s osvětlením",
+          "price": "",
+          "unit": "sada"
+        },
+        {
+          "name": "Stavebnice – bez osvětlení",
+          "price": "",
+          "unit": "sada"
+        }
+      ]
+    },
+    {
+      "group": "Pouze přízemí — 5 ks",
+      "items": [
+        {
+          "name": "Sestavený model – lepený, bez osvětlení",
+          "price": "",
+          "unit": "sada"
+        },
+        {
+          "name": "Sestavený model – lepený, s osvětlením",
+          "price": "",
+          "unit": "sada"
+        },
+        {
+          "name": "Stavebnice – bez osvětlení",
+          "price": "",
+          "unit": "sada"
+        }
+      ]
+    }
+  ],
+  "photos": [],
+  "published": true,
+  "order": 1
+}

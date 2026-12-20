@@ -1,0 +1,32 @@
+{
+  "title": "Špulky elektro kabely",
+  "section": "zeleznice",
+  "scale": "tt",
+  "tags": [
+    "props"
+  ],
+  "summary": "Typický prvek elektrických rozvodišť a průmyslových zón. Vhodné i do zázemí nádraží nebo dílen.",
+  "description": "Špulky elektro kabelů — typický prvek elektrických rozvodišť nebo průmyslových zón. Vhodné i do zázemí nádraží nebo dílen.\n\nDodávka po 20 ks. Tisknuté z PLA.\n\nPři vyšším odběru je možná množstevní sleva – neváhejte se zeptat.",
+  "meta_description": "Špulky elektro kabelů pro modelovou železnici TT 1:120. Dodávka po 10 nebo 20 ks.",
+  "price": "100",
+  "price_note": "za 20 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "20 ks",
+          "price": "100",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/tt-005-1.jpg",
+    "/media/products/tt-005-2.jpg",
+    "/media/products/tt-005-3.jpg"
+  ],
+  "published": true,
+  "order": 11
+}

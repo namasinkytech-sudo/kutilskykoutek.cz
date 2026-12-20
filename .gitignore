@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+.claude/
+TOP_SECRET/
+.DS_Store
+Thumbs.db

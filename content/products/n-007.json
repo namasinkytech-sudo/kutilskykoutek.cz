@@ -1,0 +1,38 @@
+{
+  "title": "Lodní kontejner",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "props"
+  ],
+  "summary": "Klasický lodní kontejner pro přístaviště, nákladiště nebo průmyslové areály. Barvy: červená, zelená, modrá, šedá — nebo jiná po dohodě.",
+  "description": "Klasický lodní kontejner v měřítku N — nezbytný doplněk přístavišť, nákladišť, průmyslových areálů nebo železničních překladišť. Různě poskládané a natočené kontejnery působí na kolejišti přirozeně a věrohodně.\n\nStandardní barvy: červená, zelená, modrá, šedá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednání většího množství sleva dle dohody.",
+  "meta_description": "3D tisknutý lodní kontejner pro modelovou železnici N 1:160. Ideální pro přístaviště, nákladiště nebo průmyslové areály.",
+  "price": "20",
+  "price_note": "/ ks",
+  "variants": [
+    {
+      "group": "Cena",
+      "items": [
+        {
+          "name": "1 ks",
+          "price": "20",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/n-007-1.jpg",
+    "/media/products/n-007-2.jpg",
+    "/media/products/n-007-3.jpg",
+    "/media/products/n-007-4.jpg",
+    "/media/products/n-007-5.jpg",
+    "/media/products/n-007-6.jpg",
+    "/media/products/n-007-7.jpg",
+    "/media/products/n-007-8.jpg",
+    "/media/products/n-007-9.jpg"
+  ],
+  "published": true,
+  "order": 21
+}

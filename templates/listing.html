@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <p class="page-header__eyebrow">{{ eyebrow }}</p>
+  <h1 class="page-header__title">{{ heading }}</h1>
+</div>
+
+{% if filters|length > 1 %}
+<div class="filters" role="group" aria-label="Filtr kategorií">
+  <button class="filter-btn active" data-tag="all">Vše</button>
+  {% for t in filters %}<button class="filter-btn" data-tag="{{ t }}">{{ tags[t][1] }} {{ tags[t][0] }}</button>{% endfor %}
+</div>
+{% endif %}
+
+<section class="products-section">
+  <div class="products-grid" id="products-grid">
+    {% for p in products %}
+    <a href="{{ p.url }}" class="product-card" data-tags="{{ p.tags|join(' ') }}">
+      <div class="product-card__image{% if not p.cover %} no-image{% endif %}">
+        {% if p.cover %}<img src="{{ p.cover.card }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        {% if p.scale_obj %}<span class="product-card__scale">{{ p.scale_obj.title }}</span>{% endif %}
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__tags">{% for t in p.tags %}<span class="tag">{{ tags[t][1] }} {{ tags[t][0] }}</span>{% endfor %}</div>
+        <h3 class="product-card__title">{{ p.title }}</h3>
+        <p class="product-card__desc">{{ p.summary }}</p>
+        <div class="product-card__footer">
+          <div class="product-card__price">
+            {% if p.price_text %}<span class="price">{{ p.price_text }}</span>{% if p.price_note_text %}<span class="price-note">{{ p.price_note_text }}</span>{% endif %}{% else %}<span class="price price--ask">Cena na dotaz</span>{% endif %}
+          </div>
+          <span class="btn-inquire">Detail</span>
+        </div>
+      </div>
+    </a>
+    {% else %}
+    <div class="empty-state"><p>V této sekci zatím nejsou žádné výrobky.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/catalog.js"></script>{% endblock %}

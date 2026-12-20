@@ -1,0 +1,54 @@
+{
+  "title": "Kutilský koutek",
+  "tagline": "3D tisk pro modelovou železnici a další věci z dílny",
+  "intro": "Doplňky pro kolejiště, tematické 3D tisky a další výrobky – každý kus tiskneme na zakázku.",
+  "email": "namasinky.tech@gmail.com",
+  "location": "Všestary u Říčan, 251 63",
+  "about": "Zabýváme se 3D tiskem příslušenství pro modelovou železnici a dalších výrobků. Vyrábíme budovy, doplňky a detaily v měřítkách H0, TT a N – vše navrženo s důrazem na správné proporce a věrnost originálu.\n\nKaždý kus tiskneme na zakázku, takže nemusíte brát, co je skladem. Pokud máte specifický požadavek nebo představu, napište nám – rádi se domluvíme.",
+  "sections": [
+    {
+      "id": "zeleznice",
+      "title": "Modelová železnice",
+      "description": "Doplňky pro kolejiště v měřítkách N, TT a H0.",
+      "image": "/media/products/n-009-1.jpg",
+      "visible": true
+    },
+    {
+      "id": "3d-tisky",
+      "title": "3D tisky",
+      "description": "Tematické a užitkové 3D tisky – dekorace, krabičky, držáky.",
+      "image": "",
+      "visible": true
+    }
+  ],
+  "scales": [
+    {
+      "id": "n",
+      "title": "N",
+      "ratio": "1 : 160",
+      "description": "Malé měřítko pro velká kolejiště. Ideální pro komplexní krajiny na omezeném prostoru.",
+      "image": "/media/products/n-007-1.jpg"
+    },
+    {
+      "id": "tt",
+      "title": "TT",
+      "ratio": "1 : 120",
+      "description": "Střední měřítko oblíbené v Česku i Německu. Kompaktní formát s dostatkem detailů.",
+      "image": "/media/products/tt-005-1.jpg"
+    },
+    {
+      "id": "h0",
+      "title": "H0",
+      "ratio": "1 : 87",
+      "description": "Největší a nejrozšířenější měřítko. Bohatá nabídka detailních doplňků.",
+      "image": "/media/products/h0-006-1.jpg"
+    },
+    {
+      "id": "ruzne",
+      "title": "Různé",
+      "ratio": "Doplňky",
+      "description": "Příslušenství a doplňky, které se hodí do každého kolejiště.",
+      "image": ""
+    }
+  ]
+}

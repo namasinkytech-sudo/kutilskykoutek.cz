@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if hero %}
+<section class="hero">
+  <p class="hero__eyebrow">{{ eyebrow }}</p>
+  <h1 class="hero__title">Kutilský <span>koutek</span></h1>
+  <p class="hero__desc">{{ site.intro }}</p>
+</section>
+{% else %}
+<div class="page-header">
+  <p class="page-header__eyebrow">{{ eyebrow }}</p>
+  <h1 class="page-header__title">{{ heading }}</h1>
+</div>
+{% endif %}
+
+<section class="circles">
+  {% for c in circles %}
+  <a href="{{ c.url }}" class="circle">
+    <span class="circle__img">
+      {% if c.img %}<img src="{{ c.img }}" alt="{{ c.title }}" loading="lazy">{% else %}<span class="circle__fallback">{{ c.title }}</span>{% endif %}
+    </span>
+    <span class="circle__title">{{ c.title }}{% if c.ratio %} <small>{{ c.ratio }}</small>{% endif %}</span>
+    <span class="circle__desc">{{ c.description }}</span>
+    <span class="circle__count">{{ c.count }} {{ 'výrobek' if c.count == 1 else ('výrobky' if c.count < 5 else 'výrobků') }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

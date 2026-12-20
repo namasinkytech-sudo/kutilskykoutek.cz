@@ -1,0 +1,154 @@
+# Kutilský koutek – konfigurace administrace (Sveltia CMS)
+# Přihlášení: tlačítko "Sign In with Token" + GitHub token s právem
+# Contents: Read and write k repozitáři kutilskykoutek.cz (viz README.md).
+
+backend:
+  name: github
+  repo: namasinkytech-sudo/kutilskykoutek.cz
+  branch: main
+  commit_messages:
+    create: "Nový výrobek: {{slug}}"
+    update: "Úprava výrobku: {{slug}}"
+    delete: "Smazán výrobek: {{slug}}"
+    uploadMedia: "Nahrána fotka: {{path}}"
+    deleteMedia: "Smazána fotka: {{path}}"
+
+site_url: https://kutilskykoutek.cz
+locale: cs
+
+media_folder: media/products
+public_folder: /media/products
+
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+
+collections:
+  - name: products
+    label: Výrobky
+    label_singular: Výrobek
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} – {{section}} {{scale}}"
+    sortable_fields: [title, order, section, scale]
+    preview_path: "/"
+    fields:
+      - { name: title, label: Název výrobku, widget: string }
+      - name: section
+        label: Sekce
+        widget: select
+        default: zeleznice
+        options:
+          - { label: Modelová železnice, value: zeleznice }
+          - { label: 3D tisky, value: 3d-tisky }
+      - name: scale
+        label: Měřítko
+        hint: Povinné pro Modelovou železnici. U 3D tisků nechte prázdné.
+        widget: select
+        required: false
+        options:
+          - { label: "N (1:160)", value: n }
+          - { label: "TT (1:120)", value: tt }
+          - { label: "H0 (1:87)", value: h0 }
+          - { label: "Různé (bez měřítka)", value: ruzne }
+      - name: tags
+        label: Kategorie (filtr)
+        hint: Železnice – Budovy až Kolejová infrastruktura. 3D tisky – Tematické / Užitkové.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: "🏠 Budovy", value: buildings }
+          - { label: "💡 Osvětlení", value: lighting }
+          - { label: "🛤️ Trať a okolí", value: track }
+          - { label: "🌳 Vegetace", value: vegetation }
+          - { label: "🚗 Vozidla", value: vehicles }
+          - { label: "📦 Doplňky a rekvizity", value: props }
+          - { label: "🏗️ Kolejová infrastruktura", value: infrastructure }
+          - { label: "🎨 Tematické (3D tisky)", value: tematicke }
+          - { label: "🧰 Užitkové (3D tisky)", value: uzitkove }
+      - name: photos
+        label: Fotky
+        hint: První fotka je hlavní (karta a kruh). Zmenšeniny se vytvoří automaticky.
+        widget: list
+        required: false
+        field: { name: photo, label: Fotka, widget: image }
+      - { name: summary, label: Krátký popis (karta), widget: text }
+      - name: description
+        label: Popis na detailu
+        hint: Odstavce oddělte prázdným řádkem.
+        widget: text
+        required: false
+      - name: price
+        label: Cena (Kč)
+        hint: Jen číslo, např. 25 nebo "od 50". Prázdné = „Cena na dotaz“.
+        widget: string
+        required: false
+      - { name: price_note, label: Poznámka k ceně, hint: "např. ks, balení 10 ks", widget: string, required: false }
+      - name: variants
+        label: Varianty a ceny
+        widget: list
+        required: false
+        summary: "{{group}}"
+        fields:
+          - { name: group, label: Skupina (např. Balení), widget: string, required: false }
+          - name: items
+            label: Položky
+            widget: list
+            summary: "{{name}} – {{price}} Kč"
+            fields:
+              - { name: name, label: Varianta, widget: string }
+              - { name: price, label: Cena (Kč), hint: Prázdné = na dotaz, widget: string, required: false }
+              - { name: unit, label: Jednotka, hint: "ks, balení, sada…", widget: string, required: false }
+      - { name: meta_description, label: Popis pro Google, widget: string, required: false }
+      - { name: published, label: Zveřejněno, widget: boolean, default: true }
+      - { name: order, label: Pořadí, hint: Menší číslo = výš v seznamu, widget: number, value_type: int, default: 100, required: false }
+
+  - name: settings
+    label: Nastavení webu
+    files:
+      - name: site
+        label: Texty, kontakt a rozcestníky
+        file: content/site.json
+        format: json
+        fields:
+          - { name: title, label: Název webu, widget: string }
+          - { name: tagline, label: Podtitul, widget: string }
+          - { name: intro, label: Úvodní text, widget: text }
+          - { name: email, label: E-mail pro poptávky, widget: string }
+          - { name: location, label: Místo, widget: string }
+          - { name: about, label: Text „O nás“, hint: Odstavce oddělte prázdným řádkem., widget: text }
+          - name: sections
+            label: Sekce na úvodní stránce
+            widget: list
+            allow_add: false
+            allow_remove: false
+            summary: "{{title}}"
+            fields:
+              - { name: id, label: ID (neměnit), widget: hidden }
+              - { name: title, label: Název, widget: string }
+              - { name: description, label: Popis, widget: string }
+              - { name: image, label: Obrázek kruhu, hint: Prázdné = první fotka výrobku v sekci., widget: image, required: false }
+              - { name: visible, label: Zobrazit, hint: Sekce se zobrazí, jen pokud obsahuje aspoň jeden výrobek., widget: boolean, default: true }
+          - name: scales
+            label: Měřítka
+            widget: list
+            allow_add: false
+            allow_remove: false
+            summary: "{{title}}"
+            fields:
+              - { name: id, label: ID (neměnit), widget: hidden }
+              - { name: title, label: Název, widget: string }
+              - { name: ratio, label: Poměr, widget: string }
+              - { name: description, label: Popis, widget: string }
+              - { name: image, label: Obrázek kruhu, hint: Prázdné = první fotka výrobku v měřítku., widget: image, required: false }

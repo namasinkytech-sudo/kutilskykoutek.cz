@@ -1,0 +1,31 @@
+{
+  "title": "Barely uzavřené",
+  "section": "zeleznice",
+  "scale": "tt",
+  "tags": [
+    "props"
+  ],
+  "summary": "Uzavřené barely pro průmyslové areály, sklady nebo chemické závody. Dodávka po 25 ks, barvy na přání (červená, zelená, modrá, šedá, černá).",
+  "description": "Uzavřené barely — ideální pro průmyslové areály, nádražní sklady nebo chemické závody. Různě poskládané a natočené působí na kolejišti přirozeně.\n\nStandardní barvy: červená, zelená, modrá, šedá, černá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednávce většího množství je možné domluvit individuální cenu.",
+  "meta_description": "Uzavřené barely pro modelovou železnici TT 1:120. Dodávka po 10 ks, barvy dle požadavku.",
+  "price": "100",
+  "price_note": "za 25 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "25 ks",
+          "price": "100",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/tt-003-1.jpg",
+    "/media/products/tt-003-2.jpg"
+  ],
+  "published": true,
+  "order": 9
+}

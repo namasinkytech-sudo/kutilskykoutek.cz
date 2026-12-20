@@ -1,0 +1,33 @@
+{
+  "title": "Koncovka kolejí nárazník",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "infrastructure"
+  ],
+  "summary": "Standardní zakončení slepých kolejí a vleček. Tisknuté z PLA, vhodné pro přebarvení.",
+  "description": "Nárazník na konec koleje — standardní zakončení slepých kolejí a vleček.\n\nTisknuté z PLA, vhodné pro přebarvení.\n\nPři větším odběru rádi nabídneme množstevní slevu.",
+  "meta_description": "Nárazník na konec koleje pro modelovou železnici N 1:160.",
+  "price": "60",
+  "price_note": "za 2 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "2 ks",
+          "price": "60",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/n-003-1.jpg",
+    "/media/products/n-003-2.jpg",
+    "/media/products/n-003-3.jpg",
+    "/media/products/n-003-4.jpg"
+  ],
+  "published": true,
+  "order": 17
+}

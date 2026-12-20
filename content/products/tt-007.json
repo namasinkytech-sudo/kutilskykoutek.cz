@@ -1,0 +1,32 @@
+{
+  "title": "Kontejner na tříděný odpad",
+  "section": "zeleznice",
+  "scale": "tt",
+  "tags": [
+    "props"
+  ],
+  "summary": "Kontejner na tříděný odpad — barva na přání pro libovolný typ odpadu. Skvělý detail obytných čtvrtí, nádražních prostranství nebo parkovišť.",
+  "description": "Kontejner na tříděný odpad — barva na přání pro libovolný typ odpadu. Skvělý detail obytných čtvrtí, nádražních prostranství nebo parkovišť.\n\nTisknuté z PLA, vhodné pro přebarvení.\n\nPři větším odběru rádi nabídneme množstevní slevu.",
+  "meta_description": "3D tisknutý kontejner na tříděný odpad pro modelovou železnici TT 1:120. Barva na přání.",
+  "price": "60",
+  "price_note": "za 5 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "5 ks",
+          "price": "60",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/tt-007-1.jpg",
+    "/media/products/tt-007-2.jpg",
+    "/media/products/tt-007-3.jpg"
+  ],
+  "published": true,
+  "order": 12
+}

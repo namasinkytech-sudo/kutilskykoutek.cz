@@ -1,0 +1,32 @@
+{
+  "title": "Lavička betonová",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "props"
+  ],
+  "summary": "Betonová lavička pro nástupště, parky nebo zastávky. Malý detail, který oživí každé kolejiště.",
+  "description": "Betonová lavička pro oživení každého kolejiště — vhodná na nástupištích, v parcích nebo u zastávek.\n\nTisknuté z PLA, vhodné pro přebarvení.\n\nU větších objednávek je možná dohoda na ceně – stačí napsat.",
+  "meta_description": "Betonová lavička pro modelovou železnici N 1:160.",
+  "price": "30",
+  "price_note": "za 10 ks",
+  "variants": [
+    {
+      "group": "Balení",
+      "items": [
+        {
+          "name": "10 ks",
+          "price": "30",
+          "unit": "balení"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/n-004-1.jpg",
+    "/media/products/n-004-2.jpg",
+    "/media/products/n-004-3.jpg"
+  ],
+  "published": true,
+  "order": 18
+}

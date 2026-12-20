@@ -1,0 +1,37 @@
+{
+  "title": "Lodní kontejner",
+  "section": "zeleznice",
+  "scale": "tt",
+  "tags": [
+    "props"
+  ],
+  "summary": "Klasický lodní kontejner pro přístaviště, nákladiště nebo průmyslové areály. Barvy: červená, zelená, modrá, šedá — nebo jiná po dohodě.",
+  "description": "Klasický lodní kontejner v měřítku TT — nezbytný doplněk přístavišť, nákladišť, průmyslových areálů nebo železničních překladišť. Různě poskládané a natočené kontejnery působí na kolejišti přirozeně a věrohodně.\n\nStandardní barvy: červená, zelená, modrá, šedá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednání většího množství sleva dle dohody.",
+  "meta_description": "3D tisknutý lodní kontejner pro modelovou železnici TT 1:120. Ideální pro přístaviště, nákladiště nebo průmyslové areály.",
+  "price": "25",
+  "price_note": "/ ks",
+  "variants": [
+    {
+      "group": "Cena",
+      "items": [
+        {
+          "name": "1 ks",
+          "price": "25",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    "/media/products/tt-006-1.jpg",
+    "/media/products/tt-006-2.jpg",
+    "/media/products/tt-006-3.jpg",
+    "/media/products/tt-006-4.jpg",
+    "/media/products/tt-006-5.jpg",
+    "/media/products/tt-006-6.jpg",
+    "/media/products/tt-006-7.jpg",
+    "/media/products/tt-006-8.jpg"
+  ],
+  "published": true,
+  "order": 14
+}

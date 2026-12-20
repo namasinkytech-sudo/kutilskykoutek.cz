@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""
+Kutilský koutek – generátor statického webu.
+
+Načte content/site.json a content/products/*.json, vytvoří zmenšeniny fotek
+a vygeneruje kompletní web do složky _site/.
+
+Použití:
+    python build.py                  # sestaví web do _site/
+    python build.py --serve          # sestaví a spustí náhled na http://localhost:8000
+    python build.py --redirects      # navíc vytvoří přesměrování pro namasinky.tech
+"""
+
+import argparse
+import functools
+import http.server
+import json
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+OUT = ROOT / "_site"
+DOMAIN = "kutilskykoutek.cz"
+BASE_URL = f"https://{DOMAIN}"
+
+# Kategorie (štítky) – musí odpovídat volbám v admin/config.yml
+TAGS = {
+    "buildings":      ("Budovy", "🏠"),
+    "lighting":       ("Osvětlení", "💡"),
+    "track":          ("Trať a okolí", "🛤️"),
+    "vegetation":     ("Vegetace", "🌳"),
+    "vehicles":       ("Vozidla", "🚗"),
+    "props":          ("Doplňky a rekvizity", "📦"),
+    "infrastructure": ("Kolejová infrastruktura", "🏗️"),
+    "tematicke":      ("Tematické", "🎨"),
+    "uzitkove":       ("Užitkové", "🧰"),
+}
+
+# Velikosti generovaných fotek: (šířka, výška, režim)
+SIZES = {
+    "sq":    (480, 480, "crop"),    # kruhy na rozcestnících
+    "card":  (640, 480, "crop"),    # karta výrobku 4:3
+    "thumb": (360, 270, "crop"),    # náhledy v galerii
+    "large": (1600, 1600, "fit"),   # plná velikost (lightbox)
+}
+
+warnings = []
+
+
+def warn(msg):
+    warnings.append(msg)
+    print(f"  ! {msg}")
+
+
+# ── Fotky ─────────────────────────────────────────────
+
+def make_images(src_path):
+    """Vytvoří všechny velikosti fotky, vrátí dict {velikost: url} nebo None."""
+    src = ROOT / src_path.lstrip("/")
+    if not src.exists():
+        warn(f"Fotka neexistuje: {src_path}")
+        return None
+    stem = src.stem
+    urls = {}
+    img = None
+    for key, (w, h, mode) in SIZES.items():
+        dst = OUT / "img" / f"{stem}-{key}.jpg"
+        urls[key] = f"/img/{dst.name}"
+        if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        if img is None:
+            img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        if mode == "crop":
+            out = ImageOps.fit(img, (w, h), Image.LANCZOS)
+        else:
+            out = img.copy()
+            out.thumbnail((w, h), Image.LANCZOS)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        out.save(dst, "JPEG", quality=82, progressive=True, optimize=True)
+    return urls
+
+
+# ── Pomocné funkce ────────────────────────────────────
+
+def format_price(value, unit=""):
+    value = (value or "").strip()
+    if not value:
+        return ""
+    text = value if "Kč" in value else f"{value} Kč"
+    unit = (unit or "").strip().lstrip("/").strip()
+    return f"{text} / {unit}" if unit else text
+
+
+def paragraphs(text):
+    return [p.strip() for p in (text or "").split("\n\n") if p.strip()]
+
+
+def mailto(email, subject, body):
+    return f"mailto:{email}?subject={quote(subject)}&body={quote(body)}"
+
+
+# ── Načtení dat ───────────────────────────────────────
+
+def load():
+    site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
+    sections = {s["id"]: s for s in site["sections"]}
+    scales = {s["id"]: s for s in site["scales"]}
+
+    products = []
+    for f in sorted((CONTENT / "products").glob("*.json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        p["id"] = f.stem
+        if not p.get("published", True):
+            continue
+        if p.get("section") not in sections:
+            warn(f"{f.name}: neznámá sekce '{p.get('section')}' – výrobek přeskočen")
+            continue
+        if p["section"] == "zeleznice" and p.get("scale") not in scales:
+            warn(f"{f.name}: železnice bez platného měřítka – výrobek přeskočen")
+            continue
+        if p["section"] != "zeleznice":
+            p["scale"] = ""
+        p["tags"] = [t for t in p.get("tags", []) if t in TAGS]
+        p.setdefault("order", 999)
+        products.append(p)
+
+    products.sort(key=lambda p: (p.get("order") or 999, p["title"]))
+    return site, sections, scales, products
+
+
+def product_url(p):
+    if p["section"] == "zeleznice":
+        return f"/zeleznice/{p['scale']}/{p['id']}/"
+    return f"/{p['section']}/{p['id']}/"
+
+
+# ── Sestavení ─────────────────────────────────────────
+
+def build(make_redirects=False):
+    print("Sestavuji web…")
+    site, sections, scales, products = load()
+
+    # Zachovat vygenerované fotky (cache), zbytek smazat
+    if OUT.exists():
+        for item in OUT.iterdir():
+            if item.name != "img":
+                shutil.rmtree(item) if item.is_dir() else item.unlink()
+    OUT.mkdir(exist_ok=True)
+
+    # Fotky a odvozené údaje výrobků
+    used_images = set()
+    for p in products:
+        p["url"] = product_url(p)
+        p["images"] = []
+        for ph in p.get("photos") or []:
+            urls = make_images(ph)
+            if urls:
+                p["images"].append(urls)
+                used_images.update(Path(u).name for u in urls.values())
+        p["cover"] = p["images"][0] if p["images"] else None
+        p["price_text"] = format_price(p.get("price"))
+        note = (p.get("price_note") or "").strip().lstrip("/").strip()
+        p["price_note_text"] = (f"/ {note}" if note and " " not in note else note) if p["price_text"] else ""
+        p["paragraphs"] = paragraphs(p.get("description"))
+        for g in p.get("variants") or []:
+            for it in g.get("items") or []:
+                it["price_text"] = format_price(it.get("price"), it.get("unit"))
+        sc = scales.get(p["scale"])
+        label = f"{p['title']} – {sc['title']}" if sc else p["title"]
+        p["scale_obj"] = sc
+        p["mailto"] = mailto(
+            site["email"], f"Poptávka: {label}",
+            f"Dobrý den,\n\nmám zájem o: {label}\nVarianta:\nPočet kusů:\n\nDěkuji.\n")
+
+    # Obrázky kruhů (vlastní obrázek ze site.json, jinak první fotka v sekci)
+    def circle_image(custom, items):
+        if custom:
+            urls = make_images(custom)
+            if urls:
+                used_images.update(Path(u).name for u in urls.values())
+                return urls["sq"]
+        for it in items:
+            if it["cover"]:
+                return it["cover"]["sq"]
+        return None
+
+    visible_sections = []
+    for s in site["sections"]:
+        items = [p for p in products if p["section"] == s["id"]]
+        s["count"] = len(items)
+        s["url"] = f"/{s['id']}/"
+        s["img"] = circle_image(s.get("image"), items)
+        if s.get("visible", True) and items:
+            visible_sections.append(s)
+
+    visible_scales = []
+    for sc in site["scales"]:
+        items = [p for p in products if p["scale"] == sc["id"]]
+        sc["count"] = len(items)
+        sc["url"] = f"/zeleznice/{sc['id']}/"
+        sc["img"] = circle_image(sc.get("image"), items)
+        if items:
+            visible_scales.append(sc)
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html"]),
+                      trim_blocks=True, lstrip_blocks=True)
+    common = dict(site=site, nav_sections=visible_sections, tags=TAGS,
+                  base_url=BASE_URL, year=date.today().year)
+    pages = []
+
+    def render(tpl, path, **ctx):
+        dst = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(env.get_template(tpl).render(**common, path=path, **ctx), encoding="utf-8")
+        if path.endswith("/"):
+            pages.append(path)
+
+    def used_tags(items):
+        return [t for t in TAGS if any(t in p["tags"] for p in items)]
+
+    # Úvod
+    render("circles.html", "/", circles=visible_sections, hero=True,
+           title=site["title"], eyebrow=site["tagline"], heading=site["title"])
+
+    # Sekce
+    for s in visible_sections:
+        items = [p for p in products if p["section"] == s["id"]]
+        if s["id"] == "zeleznice":
+            render("circles.html", s["url"], circles=visible_scales, hero=False,
+                   title=s["title"], eyebrow="Vyberte měřítko", heading=s["title"],
+                   crumbs=[("Úvod", "/")])
+            for sc in visible_scales:
+                sitems = [p for p in items if p["scale"] == sc["id"]]
+                render("listing.html", sc["url"], products=sitems, filters=used_tags(sitems),
+                       title=f"{sc['title']} – {sc['ratio']} | {s['title']}",
+                       eyebrow=f"Měřítko {sc['ratio']}", heading=sc["title"],
+                       crumbs=[("Úvod", "/"), (s["title"], s["url"])])
+        else:
+            render("listing.html", s["url"], products=items, filters=used_tags(items),
+                   title=s["title"], eyebrow=s.get("description", ""), heading=s["title"],
+                   crumbs=[("Úvod", "/")])
+
+    # Detaily výrobků
+    for p in products:
+        s = sections[p["section"]]
+        if s not in visible_sections:
+            continue
+        crumbs = [("Úvod", "/"), (s["title"], s["url"])]
+        if p["scale_obj"]:
+            crumbs.append((p["scale_obj"]["title"], p["scale_obj"]["url"]))
+        render("product.html", p["url"], p=p, title=p["title"], crumbs=crumbs)
+
+    # Ostatní stránky
+    render("about.html", "/o-nas/", title="O nás", crumbs=[("Úvod", "/")])
+    render("404.html", "/404.html", title="Stránka nenalezena")
+
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{date.today()}</lastmod></url>\n" for u in pages)
+        + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copytree(ROOT / "static", OUT / "static")
+    shutil.copytree(ROOT / "admin", OUT / "admin")
+
+    # Smazat fotky, které už nejsou použité
+    for f in (OUT / "img").glob("*.jpg"):
+        if f.name not in used_images:
+            f.unlink()
+
+    if make_redirects:
+        build_redirects(env, products)
+
+    print(f"Hotovo: {len(products)} výrobků, {len(pages)} stránek → {OUT}")
+    if warnings:
+        print(f"Upozornění: {len(warnings)}")
+    return 0
+
+
+def build_redirects(env, products):
+    """Stránky pro starý web namasinky.tech, které přesměrují na nový web."""
+    out = ROOT / "redirect-namasinky"
+    if out.exists():
+        shutil.rmtree(out)
+    mapping = {
+        "index.html": "/zeleznice/",
+        "h0.html": "/zeleznice/h0/",
+        "tt.html": "/zeleznice/tt/",
+        "n.html": "/zeleznice/n/",
+        "various.html": "/zeleznice/",
+        "o-nas.html": "/o-nas/",
+        "404.html": "/zeleznice/",
+    }
+    for p in products:
+        if p["id"][:3] in ("h0-", "tt-") or p["id"][:2] == "n-":
+            mapping[f"products/{p['id']}/index.html"] = p["url"]
+    tpl = env.get_template("redirect.html")
+    for old, new in mapping.items():
+        dst = out / old
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(tpl.render(target=BASE_URL + new), encoding="utf-8")
+    (out / "CNAME").write_text("namasinky.tech\n", encoding="utf-8")
+    (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    print(f"Přesměrování: {len(mapping)} stránek → {out}")
+
+
+def serve():
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
+    print("Náhled: http://localhost:8000  (ukončení Ctrl+C)")
+    http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--serve", action="store_true", help="po sestavení spustit náhled")
+    ap.add_argument("--redirects", action="store_true", help="vytvořit přesměrování pro namasinky.tech")
+    args = ap.parse_args()
+    code = build(args.redirects)
+    if args.serve:
+        serve()
+    sys.exit(code)
