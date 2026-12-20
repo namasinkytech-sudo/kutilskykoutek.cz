@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 {% if hero %}
+<div class="grid-bg">
 <section class="hero">
   <p class="hero__eyebrow">{{ eyebrow }}</p>
   <h1 class="hero__title">Kutilský <span>koutek</span></h1>
@@ -15,14 +16,15 @@
 
 <section class="circles">
   {% for c in circles %}
-  <a href="{{ c.url }}" class="circle">
-    <span class="circle__img">
-      {% if c.img %}<img src="{{ c.img }}" alt="{{ c.title }}" loading="lazy">{% else %}<span class="circle__fallback">{{ c.title }}</span>{% endif %}
-    </span>
+  <{{ 'div' if c.soon else 'a href="' ~ c.url ~ '"' }} class="circle{% if c.soon %} circle--soon{% endif %}">
+    <span class="circle__img"><span class="circle__inner">
+      {% if c.img %}<img src="{{ c.img }}" alt="{{ c.title }}" loading="lazy">{% else %}<span class="circle__fallback">{% include "icon-printer.svg" %}</span>{% endif %}
+    </span></span>
     <span class="circle__title">{{ c.title }}{% if c.ratio %} <small>{{ c.ratio }}</small>{% endif %}</span>
     <span class="circle__desc">{{ c.description }}</span>
-    <span class="circle__count">{{ c.count }} {{ 'výrobek' if c.count == 1 else ('výrobky' if c.count < 5 else 'výrobků') }}</span>
-  </a>
+    <span class="circle__count">{% if c.soon %}Připravujeme{% else %}{{ c.count }} {{ 'výrobek' if c.count == 1 else ('výrobky' if c.count < 5 else 'výrobků') }}{% endif %}</span>
+  </{{ 'div' if c.soon else 'a' }}>
   {% endfor %}
 </section>
+{% if hero %}</div>{% endif %}
 {% endblock %}

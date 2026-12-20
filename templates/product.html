@@ -8,7 +8,7 @@
     {% if p.scale_obj %}<span class="product-scale">{{ p.scale_obj.title }} · {{ p.scale_obj.ratio }}</span>{% endif %}
   </div>
 
-  {% if p.tags %}<div class="product-tags">{% for t in p.tags %}<span class="tag">{{ tags[t][1] }} {{ tags[t][0] }}</span>{% endfor %}</div>{% endif %}
+  {% if p.tags %}<div class="product-tags">{% for t in p.tags %}<span class="tag">{{ tags[t][0] }}</span>{% endfor %}</div>{% endif %}
 
   {% if p.images %}
   <img class="product-main-img" src="{{ p.images[0].large }}" alt="{{ p.title }}" data-index="0">

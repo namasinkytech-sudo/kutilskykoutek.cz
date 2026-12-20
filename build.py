@@ -197,7 +197,8 @@ def build(make_redirects=False):
         s["count"] = len(items)
         s["url"] = f"/{s['id']}/"
         s["img"] = circle_image(s.get("image"), items)
-        if s.get("visible", True) and items:
+        s["soon"] = not items
+        if s.get("visible", True) and (items or s.get("show_empty")):
             visible_sections.append(s)
 
     visible_scales = []
@@ -212,7 +213,7 @@ def build(make_redirects=False):
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    common = dict(site=site, nav_sections=visible_sections, tags=TAGS,
+    common = dict(site=site, nav_sections=[s for s in visible_sections if not s["soon"]], tags=TAGS,
                   base_url=BASE_URL, year=date.today().year)
     pages = []
 
@@ -232,6 +233,8 @@ def build(make_redirects=False):
 
     # Sekce
     for s in visible_sections:
+        if s["soon"]:
+            continue
         items = [p for p in products if p["section"] == s["id"]]
         if s["id"] == "zeleznice":
             render("circles.html", s["url"], circles=visible_scales, hero=False,

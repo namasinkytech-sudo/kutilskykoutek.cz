@@ -68,15 +68,15 @@ collections:
         multiple: true
         required: false
         options:
-          - { label: "🏠 Budovy", value: buildings }
-          - { label: "💡 Osvětlení", value: lighting }
-          - { label: "🛤️ Trať a okolí", value: track }
-          - { label: "🌳 Vegetace", value: vegetation }
-          - { label: "🚗 Vozidla", value: vehicles }
-          - { label: "📦 Doplňky a rekvizity", value: props }
-          - { label: "🏗️ Kolejová infrastruktura", value: infrastructure }
-          - { label: "🎨 Tematické (3D tisky)", value: tematicke }
-          - { label: "🧰 Užitkové (3D tisky)", value: uzitkove }
+          - { label: "Budovy", value: buildings }
+          - { label: "Osvětlení", value: lighting }
+          - { label: "Trať a okolí", value: track }
+          - { label: "Vegetace", value: vegetation }
+          - { label: "Vozidla", value: vehicles }
+          - { label: "Doplňky a rekvizity", value: props }
+          - { label: "Kolejová infrastruktura", value: infrastructure }
+          - { label: "Tematické (3D tisky)", value: tematicke }
+          - { label: "Užitkové (3D tisky)", value: uzitkove }
       - name: photos
         label: Fotky
         hint: První fotka je hlavní (karta a kruh). Zmenšeniny se vytvoří automaticky.
@@ -139,7 +139,8 @@ collections:
               - { name: title, label: Název, widget: string }
               - { name: description, label: Popis, widget: string }
               - { name: image, label: Obrázek kruhu, hint: Prázdné = první fotka výrobku v sekci., widget: image, required: false }
-              - { name: visible, label: Zobrazit, hint: Sekce se zobrazí, jen pokud obsahuje aspoň jeden výrobek., widget: boolean, default: true }
+              - { name: visible, label: Zobrazit, widget: boolean, default: true }
+              - { name: show_empty, label: Zobrazit i bez výrobků (Připravujeme), widget: boolean, default: false, required: false }
           - name: scales
             label: Měřítka
             widget: list
