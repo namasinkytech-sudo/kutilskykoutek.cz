@@ -1,29 +1,33 @@
 {
   "code": "tt-002",
-  "title": "Kontejner stavební",
+  "legacy_code": "tt-003",
+  "title": "Barely uzavřené",
   "section": "zeleznice",
   "scale": "tt",
   "tags": [
     "props"
   ],
-  "summary": "Stavební kontejner pro sypké materiály — skvělý doplněk stavebních scén, lomů nebo zemních prací.",
-  "description": "Stavební kontejner určený pro sypké materiály. Skvělý doplněk stavebních scén, lomů nebo zemních prací.\n\nTisknuté z PLA — vhodné pro přebarvení dle vlastních představ.\n\nOdebíráte více kusů? Na ceně se rádi domluvíme.",
-  "meta_description": "Stavební kontejner určený pro sypké materiály. 3D tisk pro modelovou železnici TT 1:120.",
-  "price": "",
-  "price_note": "",
+  "summary": "Uzavřené barely pro průmyslové areály, sklady nebo chemické závody. Dodávka po 25 ks, barvy na přání (červená, zelená, modrá, šedá, černá).",
+  "description": "Uzavřené barely — ideální pro průmyslové areály, nádražní sklady nebo chemické závody. Různě poskládané a natočené působí na kolejišti přirozeně.\n\nStandardní barvy: červená, zelená, modrá, šedá, černá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednávce většího množství je možné domluvit individuální cenu.",
+  "meta_description": "Uzavřené barely pro modelovou železnici TT 1:120. Dodávka po 10 ks, barvy dle požadavku.",
+  "price": "100",
+  "price_note": "za 25 ks",
   "variants": [
     {
-      "group": "",
+      "group": "Balení",
       "items": [
         {
-          "name": "Stavební kontejner",
-          "price": "",
-          "unit": "ks"
+          "name": "25 ks",
+          "price": "100",
+          "unit": "balení"
         }
       ]
     }
   ],
-  "photos": [],
+  "photos": [
+    "/media/products/tt-002-1.jpg",
+    "/media/products/tt-002-2.jpg"
+  ],
   "published": true,
-  "order": 8
+  "order": 9
 }

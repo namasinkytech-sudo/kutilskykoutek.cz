@@ -12,7 +12,7 @@ Statický web (kutilskykoutek.cz), generovaný skriptem `build.py` z `content/` 
 - Kód výrobku (`n-010`, `tt-009`, `h0-009`) = název souboru v `content/products/` = adresa stránky. Je neměnný a nepoužívá se znovu. Pole `code` v souboru se musí rovnat názvu souboru.
 - Nový výrobek: `python build.py --next-id <měřítko>`, soubor `content/products/<kód>.json` podle vzoru existujícího, fotky do `media/products/` jako `<kód>-<číslo>.jpg`.
 - Nepoužívaný výrobek se nemaže, ale nastaví se `"published": false`.
-- Železnice: předpona kódu = měřítko. Výrobky 001–008 se číslovaly zvlášť v měřítkách. **Od 009 výš je číslo jedním výrobkem ve všech měřítkách** (`n-009`, `h0-009`, `tt-009`), soubory, fotky a texty jsou ale v každém měřítku vlastní. Čísla bez výrobku v měřítku zůstávají prázdná.
+- Železnice: předpona kódu = měřítko. **Stejné číslo = stejný výrobek ve všech měřítkách** (vzor N: `n-005`, `tt-005`, `h0-005` = europaleta), soubory, fotky a texty jsou ale v každém měřítku vlastní. Čísla bez výrobku v měřítku zůstávají prázdná. Jednorázově přečíslováno 26. 12. 2026, starý kód je v poli `legacy_code` (jen pro přesměrování ze starého webu, nemazat, u nových výrobků prázdné). Dál platí neměnnost kódu bez výjimky.
 - Kategorie = druh výrobku (jedna). Osvětlení je štítek `lighting` („S osvětlením“), ne kategorie.
 - Cena: konečná, prázdná = „Cena na dotaz“, jednotka `ks` nebo `balení`; cena nahoře a v jediné variantě se shodují.
 - Kontakt, `price_notice` a blok `seller` (prodávající, zatím prázdný) jsou jen v `content/site.json`. Nic z toho nepište natvrdo do šablon.

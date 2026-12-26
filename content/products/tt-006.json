@@ -1,24 +1,25 @@
 {
   "code": "tt-006",
-  "title": "Lodní kontejner",
+  "legacy_code": "tt-005",
+  "title": "Špulky elektro kabely",
   "section": "zeleznice",
   "scale": "tt",
   "tags": [
     "props"
   ],
-  "summary": "Klasický lodní kontejner pro přístaviště, nákladiště nebo průmyslové areály. Barvy: červená, zelená, modrá, šedá — nebo jiná po dohodě.",
-  "description": "Klasický lodní kontejner v měřítku TT — nezbytný doplněk přístavišť, nákladišť, průmyslových areálů nebo železničních překladišť. Různě poskládané a natočené kontejnery působí na kolejišti přirozeně a věrohodně.\n\nStandardní barvy: červená, zelená, modrá, šedá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednání většího množství sleva dle dohody.",
-  "meta_description": "3D tisknutý lodní kontejner pro modelovou železnici TT 1:120. Ideální pro přístaviště, nákladiště nebo průmyslové areály.",
-  "price": "25",
-  "price_note": "/ ks",
+  "summary": "Typický prvek elektrických rozvodišť a průmyslových zón. Vhodné i do zázemí nádraží nebo dílen.",
+  "description": "Špulky elektro kabelů — typický prvek elektrických rozvodišť nebo průmyslových zón. Vhodné i do zázemí nádraží nebo dílen.\n\nDodávka po 20 ks. Tisknuté z PLA.\n\nPři vyšším odběru je možná množstevní sleva – neváhejte se zeptat.",
+  "meta_description": "Špulky elektro kabelů pro modelovou železnici TT 1:120. Dodávka po 10 nebo 20 ks.",
+  "price": "100",
+  "price_note": "za 20 ks",
   "variants": [
     {
-      "group": "Cena",
+      "group": "Balení",
       "items": [
         {
-          "name": "1 ks",
-          "price": "25",
-          "unit": "ks"
+          "name": "20 ks",
+          "price": "100",
+          "unit": "balení"
         }
       ]
     }
@@ -26,13 +27,8 @@
   "photos": [
     "/media/products/tt-006-1.jpg",
     "/media/products/tt-006-2.jpg",
-    "/media/products/tt-006-3.jpg",
-    "/media/products/tt-006-4.jpg",
-    "/media/products/tt-006-5.jpg",
-    "/media/products/tt-006-6.jpg",
-    "/media/products/tt-006-7.jpg",
-    "/media/products/tt-006-8.jpg"
+    "/media/products/tt-006-3.jpg"
   ],
   "published": true,
-  "order": 14
+  "order": 11
 }
