@@ -113,6 +113,19 @@ def format_price(value, unit=""):
     return f"{text} / {unit}" if unit else text
 
 
+def parse_price(value, code=""):
+    """Číselná cena (Kč) pro řazení výpisu; prázdná cena = None (Cena na dotaz)."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    m = re.search(r"\d+(?:[.,]\d+)?", value.replace(" ", "").replace("\u00a0", ""))
+    if not m:
+        warn(f"{code}: cenu „{value}“ nelze přečíst jako číslo, výrobek se v řazení podle ceny řadí na konec")
+        return None
+    num = float(m.group(0).replace(",", "."))
+    return int(num) if num == int(num) else num
+
+
 def paragraphs(text):
     return [p.strip() for p in (text or "").split("\n\n") if p.strip()]
 
@@ -238,6 +251,7 @@ def build(make_redirects=False):
                 used_images.update(Path(u).name for u in urls.values())
         p["cover"] = p["images"][0] if p["images"] else None
         p["price_text"] = format_price(p.get("price"))
+        p["price_num"] = parse_price(p.get("price"), p["id"])
         note = (p.get("price_note") or "").strip().lstrip("/").strip()
         p["price_note_text"] = (f"/ {note}" if note and " " not in note else note) if p["price_text"] else ""
         p["paragraphs"] = paragraphs(p.get("description"))

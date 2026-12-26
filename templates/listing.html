@@ -5,7 +5,7 @@
   <h1 class="page-header__title">{{ heading }}</h1>
 </div>
 
-{% if filters|length > 1 or features %}
+{% if filters|length > 1 or features or products|length > 1 %}
 <div class="filters" role="group" aria-label="Filtr výrobků">
   {% if filters|length > 1 %}
   <button class="filter-btn active" data-tag="all">Vše</button>
@@ -15,13 +15,25 @@
   {% if filters|length > 1 %}<span class="filters__sep" aria-hidden="true"></span>{% endif %}
   {% for t in features %}<button class="filter-btn" data-feature="{{ t }}" aria-pressed="false">{{ tags[t][0] }}</button>{% endfor %}
   {% endif %}
+  {% if products|length > 1 %}
+  <label class="sort">
+    <span class="sort__label">Řazení</span>
+    <select class="sort__select" id="sort-select" aria-label="Řazení výrobků">
+      <option value="default">Výchozí</option>
+      <option value="price-asc">Cena od nejnižší</option>
+      <option value="price-desc">Cena od nejvyšší</option>
+      <option value="title-asc">Název A–Z</option>
+      <option value="title-desc">Název Z–A</option>
+    </select>
+  </label>
+  {% endif %}
 </div>
 {% endif %}
 
 <section class="products-section">
   <div class="products-grid" id="products-grid">
     {% for p in products %}
-    <a href="{{ p.url }}" class="product-card" data-tags="{{ p.tags|join(' ') }}">
+    <a href="{{ p.url }}" class="product-card" data-tags="{{ p.tags|join(' ') }}" data-title="{{ p.title }}" data-price="{{ p.price_num if p.price_num is not none else '' }}" data-order="{{ loop.index0 }}">
       <div class="product-card__image{% if not p.cover %} no-image{% endif %}">
         {% if p.cover %}<img src="{{ p.cover.card }}" alt="{{ p.title }}" loading="lazy">{% endif %}
         {% if p.scale_obj %}<span class="product-card__scale">{{ p.scale_obj.title }}</span>{% endif %}
