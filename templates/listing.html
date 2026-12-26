@@ -5,10 +5,16 @@
   <h1 class="page-header__title">{{ heading }}</h1>
 </div>
 
-{% if filters|length > 1 %}
-<div class="filters" role="group" aria-label="Filtr kategorií">
+{% if filters|length > 1 or features %}
+<div class="filters" role="group" aria-label="Filtr výrobků">
+  {% if filters|length > 1 %}
   <button class="filter-btn active" data-tag="all">Vše</button>
   {% for t in filters %}<button class="filter-btn" data-tag="{{ t }}">{{ tags[t][0] }}</button>{% endfor %}
+  {% endif %}
+  {% if features %}
+  {% if filters|length > 1 %}<span class="filters__sep" aria-hidden="true"></span>{% endif %}
+  {% for t in features %}<button class="filter-btn" data-feature="{{ t }}" aria-pressed="false">{{ tags[t][0] }}</button>{% endfor %}
+  {% endif %}
 </div>
 {% endif %}
 
@@ -35,6 +41,7 @@
     {% else %}
     <div class="empty-state"><p>V této sekci zatím nejsou žádné výrobky.</p></div>
     {% endfor %}
+    <div class="empty-state is-hidden" id="no-match"><p>Žádný výrobek neodpovídá zvolenému filtru.</p></div>
   </div>
 </section>
 {% endblock %}

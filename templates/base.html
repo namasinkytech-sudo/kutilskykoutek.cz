@@ -47,6 +47,15 @@
       &nbsp;·&nbsp; {{ site.tagline }}
       &nbsp;·&nbsp; <a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </p>
+    {% set seller = site.seller or {} %}
+    {% if site.price_notice or seller.name %}
+    <p>
+      {% if site.price_notice %}{{ site.price_notice }}{% endif %}
+      {% if seller.name %}
+      {% if site.price_notice %}&nbsp;·&nbsp; {% endif %}Prodávající: {{ seller.name }}{% if seller.ico %}, IČO {{ seller.ico }}{% endif %}{% if seller.address %}, {{ seller.address }}{% endif %}
+      {% endif %}
+    </p>
+    {% endif %}
   </footer>
   {% block scripts %}{% endblock %}
 </body>

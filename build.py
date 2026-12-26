@@ -9,13 +9,16 @@ Použití:
     python build.py                  # sestaví web do _site/
     python build.py --serve          # sestaví a spustí náhled na http://localhost:8000
     python build.py --redirects      # navíc vytvoří přesměrování pro namasinky.tech
+    python build.py --next-id n      # vypíše další volný kód výrobku (n-010, tt-009, h0-007…)
 """
 
 import argparse
 import functools
 import http.server
 import json
+import re
 import shutil
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -30,18 +33,23 @@ OUT = ROOT / "_site"
 DOMAIN = "kutilskykoutek.cz"
 BASE_URL = f"https://{DOMAIN}"
 
-# Kategorie (štítky) – musí odpovídat volbám v admin/config.yml
+# Kategorie a štítky – musí odpovídat volbám v admin/config.yml.
+# Kategorie = druh výrobku (filtr „jedna z“). Štítek (FEATURE_TAGS) = vlastnost,
+# kterou může mít výrobek z jakékoli kategorie (samostatný přepínač ve filtru).
 TAGS = {
     "buildings":      ("Budovy", "🏠"),
-    "lighting":       ("Osvětlení", "💡"),
-    "track":          ("Trať a okolí", "🛤️"),
-    "vegetation":     ("Vegetace", "🌳"),
+    "vegetation":     ("Vegetace a terén", "🌳"),
     "vehicles":       ("Vozidla", "🚗"),
     "props":          ("Doplňky a rekvizity", "📦"),
     "infrastructure": ("Kolejová infrastruktura", "🏗️"),
     "tematicke":      ("Tematické", "🎨"),
     "uzitkove":       ("Užitkové", "🧰"),
+    "lighting":       ("S osvětlením", "💡"),
 }
+FEATURE_TAGS = {"lighting"}
+
+# Kód výrobku = název souboru = adresa stránky. Nikdy se nemění ani nepoužije znovu.
+ID_RE = re.compile(r"^[a-z0-9]+-\d{3}$")
 
 # Velikosti generovaných fotek: (šířka, výška, režim)
 SIZES = {
@@ -52,11 +60,18 @@ SIZES = {
 }
 
 warnings = []
+errors = []
 
 
 def warn(msg):
     warnings.append(msg)
     print(f"  ! {msg}")
+
+
+def error(msg):
+    """Chyba v datech: web se nesestaví (starý web na serveru zůstane beze změny)."""
+    errors.append(msg)
+    print(f"  ✗ {msg}")
 
 
 # ── Fotky ─────────────────────────────────────────────
@@ -117,6 +132,18 @@ def load():
     for f in sorted((CONTENT / "products").glob("*.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         p["id"] = f.stem
+
+        # Kód výrobku (platí i pro nezveřejněné výrobky)
+        if not ID_RE.match(f.stem):
+            error(f"{f.name}: název souboru musí mít tvar 'n-010' (předpona-třímístné číslo); "
+                  "výrobek v administraci vyplňte pole Kód výrobku")
+        if p.get("code") and p["code"] != f.stem:
+            error(f"{f.name}: pole code '{p['code']}' se liší od názvu souboru – kód se nesmí měnit")
+        if not p.get("code"):
+            warn(f"{f.name}: chybí pole code")
+        if p.get("section") == "zeleznice" and p.get("scale") and f.stem.rsplit("-", 1)[0] != p["scale"]:
+            error(f"{f.name}: předpona kódu musí odpovídat měřítku '{p['scale']}'")
+
         if not p.get("published", True):
             continue
         if p.get("section") not in sections:
@@ -127,12 +154,47 @@ def load():
             continue
         if p["section"] != "zeleznice":
             p["scale"] = ""
+        for t in p.get("tags", []):
+            if t not in TAGS:
+                warn(f"{f.name}: neznámá kategorie '{t}' – ignoruje se")
         p["tags"] = [t for t in p.get("tags", []) if t in TAGS]
+        if not (p.get("summary") or "").strip():
+            warn(f"{f.name}: chybí krátký popis (karta výrobku)")
+
+        # Cena nahoře a cena v jediné variantě se musí shodovat
+        items = [it for g in p.get("variants") or [] for it in g.get("items") or []]
+        if p.get("price") and len(items) == 1 and (items[0].get("price") or "") != p["price"]:
+            warn(f"{f.name}: cena '{p['price']}' se liší od ceny varianty '{items[0].get('price')}'")
+
         p.setdefault("order", 999)
         products.append(p)
 
+    seen = {}
+    for p in products:
+        if p["order"] != 999 and p["order"] in seen:
+            warn(f"{p['id']}: pořadí {p['order']} má i {seen[p['order']]}")
+        seen.setdefault(p["order"], p["id"])
+
     products.sort(key=lambda p: (p.get("order") or 999, p["title"]))
     return site, sections, scales, products
+
+
+def next_id(prefix):
+    """Další volné číslo pro předponu (n, tt, h0…): nejvyšší číslo + 1.
+
+    Počítá i s výrobky, které už byly smazány (z historie gitu, je-li k dispozici),
+    aby se číslo nikdy nepoužilo znovu."""
+    stems = {f.stem for f in (CONTENT / "products").glob(f"{prefix}-*.json")}
+    try:
+        out = subprocess.run(
+            ["git", "log", "--all", "--name-only", "--format=", "--", "content/products"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30, check=True).stdout
+        stems |= {Path(line).stem for line in out.splitlines() if line.startswith("content/products/")}
+    except (OSError, subprocess.SubprocessError):
+        pass
+    nums = [int(s.rsplit("-", 1)[1]) for s in stems
+            if ID_RE.match(s) and s.rsplit("-", 1)[0] == prefix]
+    return f"{prefix}-{max(nums, default=0) + 1:03d}"
 
 
 def product_url(p):
@@ -146,6 +208,9 @@ def product_url(p):
 def build(make_redirects=False):
     print("Sestavuji web…")
     site, sections, scales, products = load()
+    if errors:
+        print(f"\nChyb v datech: {len(errors)} – web se nesestaví. Opravte je a spusťte znovu.")
+        return 1
 
     # Zachovat vygenerované fotky (cache), zbytek smazat
     if OUT.exists():
@@ -225,7 +290,12 @@ def build(make_redirects=False):
             pages.append(path)
 
     def used_tags(items):
-        return [t for t in TAGS if any(t in p["tags"] for p in items)]
+        """Kategorie (druh výrobku), které se v daném výpisu opravdu vyskytují."""
+        return [t for t in TAGS if t not in FEATURE_TAGS and any(t in p["tags"] for p in items)]
+
+    def used_features(items):
+        """Štítky (např. S osvětlením), které má aspoň jeden výrobek ve výpisu."""
+        return [t for t in TAGS if t in FEATURE_TAGS and any(t in p["tags"] for p in items)]
 
     # Úvod
     render("circles.html", "/", circles=visible_sections, hero=True,
@@ -243,11 +313,13 @@ def build(make_redirects=False):
             for sc in visible_scales:
                 sitems = [p for p in items if p["scale"] == sc["id"]]
                 render("listing.html", sc["url"], products=sitems, filters=used_tags(sitems),
+                       features=used_features(sitems),
                        title=f"{sc['title']} – {sc['ratio']} | {s['title']}",
                        eyebrow=f"Měřítko {sc['ratio']}", heading=sc["title"],
                        crumbs=[("Úvod", "/"), (s["title"], s["url"])])
         else:
             render("listing.html", s["url"], products=items, filters=used_tags(items),
+                   features=used_features(items),
                    title=s["title"], eyebrow=s.get("description", ""), heading=s["title"],
                    crumbs=[("Úvod", "/")])
 
@@ -328,7 +400,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--serve", action="store_true", help="po sestavení spustit náhled")
     ap.add_argument("--redirects", action="store_true", help="vytvořit přesměrování pro namasinky.tech")
+    ap.add_argument("--next-id", metavar="PŘEDPONA", help="vypsat další volný kód výrobku (n, tt, h0…)")
     args = ap.parse_args()
+    if args.next_id:
+        print(next_id(args.next_id))
+        sys.exit(0)
     code = build(args.redirects)
     if args.serve:
         serve()

@@ -4,6 +4,12 @@
   "intro": "Navrhujeme a vyrábíme na zakázku: doplňky pro modelovou železnici, tematické a užitkové 3D tisky a další výrobky z dílny.",
   "email": "namasinky.tech@gmail.com",
   "location": "Všestary u Říčan, 251 63",
+  "price_notice": "Ceny jsou konečné.",
+  "seller": {
+    "name": "",
+    "ico": "",
+    "address": ""
+  },
   "about": "Jsme malá dílna, která navrhuje a vyrábí na zakázku. Začínali jsme doplňky pro modelovou železnici v měřítkách H0, TT a N a postupně přidáváme další 3D tisky a výrobky.\n\nKaždý kus vyrábíme až na objednávku, takže nemusíte brát, co je skladem. Pokud máte vlastní požadavek nebo představu, napište nám – rádi se domluvíme.",
   "sections": [
     {

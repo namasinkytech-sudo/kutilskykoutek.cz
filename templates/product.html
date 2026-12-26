@@ -46,7 +46,7 @@
 
   <div class="product-cta">
     <a href="{{ p.mailto }}" class="btn-inquire">Poptat{% if p.scale_obj %} ({{ p.scale_obj.title }}){% endif %} →</a>
-    <p class="product-cta__note">Otevře e-mail s předvyplněným názvem výrobku{% if p.scale_obj %} a měřítkem {{ p.scale_obj.title }}{% endif %}.</p>
+    <p class="product-cta__note">Otevře e-mail s předvyplněným názvem výrobku{% if p.scale_obj %} a měřítkem {{ p.scale_obj.title }}{% endif %}.{% if site.price_notice %} {{ site.price_notice }}{% endif %}</p>
   </div>
 </article>
 

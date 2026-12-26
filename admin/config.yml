@@ -37,12 +37,16 @@ collections:
     format: json
     create: true
     delete: true
-    slug: "{{slug}}"
+    slug: "{{fields.code}}"
     identifier_field: title
     summary: "{{title}} – {{section}} {{scale}}"
     sortable_fields: [title, order, section, scale]
     preview_path: "/"
     fields:
+      - name: code
+        label: Kód výrobku
+        hint: "Tvar n-010, tt-009, h0-007 (předpona = měřítko, třímístné číslo). Další volné číslo = nejvyšší v seznamu + 1. Kód je i adresa stránky – po uložení ho NEMĚŇTE a nikdy nepoužívejte znovu, ani po smazání výrobku."
+        widget: string
       - { name: title, label: Název výrobku, widget: string }
       - name: section
         label: Sekce
@@ -62,21 +66,20 @@ collections:
           - { label: "H0 (1:87)", value: h0 }
           - { label: "Různé (bez měřítka)", value: ruzne }
       - name: tags
-        label: Kategorie (filtr)
-        hint: Železnice – Budovy až Kolejová infrastruktura. 3D tisky – Tematické / Užitkové.
+        label: Kategorie a štítky (filtr)
+        hint: Vyberte jednu kategorii (druh výrobku). Navíc lze přidat štítek "S osvětlením", pokud je výrobek osvětlený nebo se dodává s osvětlením.
         widget: select
         multiple: true
         required: false
         options:
           - { label: "Budovy", value: buildings }
-          - { label: "Osvětlení", value: lighting }
-          - { label: "Trať a okolí", value: track }
-          - { label: "Vegetace", value: vegetation }
+          - { label: "Vegetace a terén", value: vegetation }
           - { label: "Vozidla", value: vehicles }
           - { label: "Doplňky a rekvizity", value: props }
           - { label: "Kolejová infrastruktura", value: infrastructure }
           - { label: "Tematické (3D tisky)", value: tematicke }
           - { label: "Užitkové (3D tisky)", value: uzitkove }
+          - { label: "Štítek: S osvětlením", value: lighting }
       - name: photos
         label: Fotky
         hint: První fotka je hlavní (karta a kruh). Zmenšeniny se vytvoří automaticky.
@@ -127,6 +130,16 @@ collections:
           - { name: intro, label: Úvodní text, widget: text }
           - { name: email, label: E-mail pro poptávky, widget: string }
           - { name: location, label: Místo, widget: string }
+          - { name: price_notice, label: Věta o cenách (patička a tlačítko Poptat), widget: string, required: false }
+          - name: seller
+            label: Prodávající (zobrazí se v patičce)
+            hint: Vyplňte až po zřízení živnosti a přidělení IČO. Dokud je jméno prázdné, nezobrazuje se nic.
+            widget: object
+            required: false
+            fields:
+              - { name: name, label: Jméno / obchodní jméno, widget: string, required: false }
+              - { name: ico, label: IČO, widget: string, required: false }
+              - { name: address, label: Adresa, widget: string, required: false }
           - { name: about, label: Text „O nás“, hint: Odstavce oddělte prázdným řádkem., widget: text }
           - name: sections
             label: Sekce na úvodní stránce
