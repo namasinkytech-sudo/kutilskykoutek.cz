@@ -328,6 +328,19 @@ a.circle:hover .circle__img img { transform: scale(1.05); }
   transition: border-color 0.18s, color 0.18s, background 0.18s;
 }
 .filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.sort { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.sort__label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.sort__select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.42rem 0.7rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.sort__select:hover, .sort__select:focus { border-color: var(--border-hover); outline: none; }
 .filters__sep { width: 1px; background: var(--border); margin: 0 0.35rem; align-self: stretch; }
 .filter-btn.active {
   background: var(--metal);
