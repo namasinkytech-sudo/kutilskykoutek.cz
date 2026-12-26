@@ -47,6 +47,8 @@ collections:
         label: Kód výrobku
         hint: "Tvar n-010, tt-009, h0-007 (předpona = měřítko, třímístné číslo). Další volné číslo = nejvyšší v seznamu + 1. Kód je i adresa stránky – po uložení ho NEMĚŇTE a nikdy nepoužívejte znovu, ani po smazání výrobku."
         widget: string
+      - { name: legacy_code, label: Starý kód (jen pro přesměrování ze starého webu), widget: string, required: false,
+          hint: "Vyplňuje se jen u výrobků přečíslovaných 26. 12. 2026. U nových výrobků nechte prázdné." }
       - { name: title, label: Název výrobku, widget: string }
       - name: section
         label: Sekce

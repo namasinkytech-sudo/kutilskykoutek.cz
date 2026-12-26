@@ -154,6 +154,8 @@ def load():
             error(f"{f.name}: pole code '{p['code']}' se liší od názvu souboru – kód se nesmí měnit")
         if not p.get("code"):
             warn(f"{f.name}: chybí pole code")
+        if p.get("legacy_code") and not ID_RE.match(p["legacy_code"]):
+            error(f"{f.name}: legacy_code '{p['legacy_code']}' nemá tvar 'tt-005'")
         if p.get("section") == "zeleznice" and p.get("scale") and f.stem.rsplit("-", 1)[0] != p["scale"]:
             error(f"{f.name}: předpona kódu musí odpovídat měřítku '{p['scale']}'")
 
@@ -195,8 +197,8 @@ def load():
 def next_id(prefix):
     """Další volný kód pro předponu (n, tt, h0…).
 
-    U měřítek železnice je číslo od 009 výš jedním výrobkem ve všech měřítkách, proto se
-    bere nejvyšší číslo ze všech měřítek + 1 (starší výrobky 001–008 se číslovaly zvlášť).
+    U měřítek železnice je číslo jedním výrobkem ve všech měřítkách, proto se bere
+    nejvyšší číslo ze všech měřítek + 1.
     Jiné předpony (např. lit) se čísluje samostatně. Počítá i s výrobky, které už byly
     smazány (z historie gitu, je-li k dispozici), aby se číslo nikdy nepoužilo znovu."""
     try:
@@ -384,6 +386,10 @@ def build(make_redirects=False):
     return 0
 
 
+# Nejvyšší číslo výrobku, které mělo stránku na starém webu namasinky.tech (podle měřítka).
+OLD_SITE_MAX = {"n": 9, "tt": 8, "h0": 6}
+
+
 def build_redirects(env, products):
     """Stránky pro starý web namasinky.tech, které přesměrují na nový web."""
     out = ROOT / "redirect-namasinky"
@@ -398,9 +404,17 @@ def build_redirects(env, products):
         "o-nas.html": "/o-nas/",
         "404.html": "/zeleznice/",
     }
+    # Starý web znal jen výrobky do nejvyššího čísla v měřítku (OLD_SITE_MAX) se starými kódy. Po přečíslování (legacy_code) vede
+    # stará adresa na výrobek, který ten kód dnes nese pod novým.
     for p in products:
-        if p["id"][:3] in ("h0-", "tt-") or p["id"][:2] == "n-":
-            mapping[f"products/{p['id']}/index.html"] = p["url"]
+        prefix, number = p["id"].rsplit("-", 1)
+        old_code = p.get("legacy_code") or (p["id"] if int(number) <= OLD_SITE_MAX.get(prefix, 0) else "")
+        if not old_code or old_code.split("-")[0] not in OLD_SITE_MAX:
+            continue
+        key = f"products/{old_code}/index.html"
+        if key in mapping:
+            error(f"přesměrování: starý kód {old_code} má víc výrobků ({p['id']})")
+        mapping[key] = p["url"]
     tpl = env.get_template("redirect.html")
     for old, new in mapping.items():
         dst = out / old

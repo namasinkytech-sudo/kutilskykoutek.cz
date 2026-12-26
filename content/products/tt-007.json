@@ -1,24 +1,25 @@
 {
   "code": "tt-007",
-  "title": "Kontejner na tříděný odpad",
+  "legacy_code": "tt-006",
+  "title": "Lodní kontejner",
   "section": "zeleznice",
   "scale": "tt",
   "tags": [
     "props"
   ],
-  "summary": "Kontejner na tříděný odpad — barva na přání pro libovolný typ odpadu. Skvělý detail obytných čtvrtí, nádražních prostranství nebo parkovišť.",
-  "description": "Kontejner na tříděný odpad — barva na přání pro libovolný typ odpadu. Skvělý detail obytných čtvrtí, nádražních prostranství nebo parkovišť.\n\nTisknuté z PLA, vhodné pro přebarvení.\n\nPři větším odběru rádi nabídneme množstevní slevu.",
-  "meta_description": "3D tisknutý kontejner na tříděný odpad pro modelovou železnici TT 1:120. Barva na přání.",
-  "price": "60",
-  "price_note": "za 5 ks",
+  "summary": "Klasický lodní kontejner pro přístaviště, nákladiště nebo průmyslové areály. Barvy: červená, zelená, modrá, šedá — nebo jiná po dohodě.",
+  "description": "Klasický lodní kontejner v měřítku TT — nezbytný doplněk přístavišť, nákladišť, průmyslových areálů nebo železničních překladišť. Různě poskládané a natočené kontejnery působí na kolejišti přirozeně a věrohodně.\n\nStandardní barvy: červená, zelená, modrá, šedá. Po dohodě i jiná barva dle přání zákazníka. Tisknuté z PLA.\n\nPři objednání většího množství sleva dle dohody.",
+  "meta_description": "3D tisknutý lodní kontejner pro modelovou železnici TT 1:120. Ideální pro přístaviště, nákladiště nebo průmyslové areály.",
+  "price": "25",
+  "price_note": "/ ks",
   "variants": [
     {
-      "group": "Balení",
+      "group": "Cena",
       "items": [
         {
-          "name": "5 ks",
-          "price": "60",
-          "unit": "balení"
+          "name": "1 ks",
+          "price": "25",
+          "unit": "ks"
         }
       ]
     }
@@ -26,8 +27,13 @@
   "photos": [
     "/media/products/tt-007-1.jpg",
     "/media/products/tt-007-2.jpg",
-    "/media/products/tt-007-3.jpg"
+    "/media/products/tt-007-3.jpg",
+    "/media/products/tt-007-4.jpg",
+    "/media/products/tt-007-5.jpg",
+    "/media/products/tt-007-6.jpg",
+    "/media/products/tt-007-7.jpg",
+    "/media/products/tt-007-8.jpg"
   ],
   "published": true,
-  "order": 12
+  "order": 14
 }

@@ -1,30 +1,34 @@
 {
   "code": "h0-005",
-  "title": "Lampa pouliční",
+  "legacy_code": "h0-003",
+  "title": "Europaleta",
   "section": "zeleznice",
   "scale": "h0",
   "tags": [
-    "props",
-    "lighting"
+    "props"
   ],
-  "summary": "Pouliční lampa s osvětlením přes optické vlákno — výměna LED bez demontáže celé lampy.",
-  "description": "Pouliční lampa, jejíž osvětlení je realizováno pomocí optického vlákna připojeného na LED diodu.\n\nDíky tomu je v případě ukončení životnosti LED diody, nebo výměna za jinou barvu, jednoduchou záležitostí — bez nutnosti měnit celou lampu.\n\nTisknuté z PLA — vhodné pro přebarvení dle okolního prostředí (šedá, zelená, žlutá apod.).\n\nZajímá vás osvětlení celého kolejiště? U větší objednávky rádi domluvíme cenu.",
-  "meta_description": "Pouliční lampa s osvětlením pomocí optického vlákna na LED diodě. Pro modelovou železnici H0 1:87.",
-  "price": "",
-  "price_note": "",
+  "summary": "Perfektní doplněk nákladišť, skladů a výrobních hal. Různě poskládané a natočené působí na kolejišti přirozeně.",
+  "description": "Europalety — perfektní doplněk nákladišť, skladů nebo výrobních hal. Různě poskládané a natočené působí na kolejišti přirozeně.\n\nDodávka po 10 nebo 20 ks. Tisknuté z PLA.\n\nOdebíráte pravidelně nebo ve větším množství? Rádi se domluvíme na ceně.",
+  "meta_description": "Europalety pro modelovou železnici H0 1:87. Dodávka po 10 nebo 20 ks.",
+  "price": "30",
+  "price_note": "za 10 ks",
   "variants": [
     {
-      "group": "",
+      "group": "Balení",
       "items": [
         {
-          "name": "Lampa pouliční s optickým vláknem a LED",
-          "price": "",
-          "unit": "ks"
+          "name": "10 ks",
+          "price": "30",
+          "unit": "balení"
         }
       ]
     }
   ],
-  "photos": [],
+  "photos": [
+    "/media/products/h0-005-1.jpg",
+    "/media/products/h0-005-2.jpg",
+    "/media/products/h0-005-3.jpg"
+  ],
   "published": true,
-  "order": 5
+  "order": 3
 }
