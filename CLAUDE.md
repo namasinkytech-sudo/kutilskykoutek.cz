@@ -6,13 +6,13 @@ Statický web (kutilskykoutek.cz), generovaný skriptem `build.py` z `content/` 
 - `pip install -r requirements.txt` – závislosti
 - `python build.py` – sestavení do `_site/` (musí projít bez chyb)
 - `python build.py --serve` – náhled na http://localhost:8000
-- `python build.py --next-id n` – další volný kód výrobku (n, tt, h0, …)
+- `python build.py --next-id n` – další volný kód nového výrobku (číslo = nejvyšší ze všech měřítek + 1)
 
 ## Nesmí se porušit
-- Kód výrobku (`n-010`, `tt-009`, `h0-007`) = název souboru v `content/products/` = adresa stránky. Je neměnný a nepoužívá se znovu. Pole `code` v souboru se musí rovnat názvu souboru.
+- Kód výrobku (`n-010`, `tt-009`, `h0-009`) = název souboru v `content/products/` = adresa stránky. Je neměnný a nepoužívá se znovu. Pole `code` v souboru se musí rovnat názvu souboru.
 - Nový výrobek: `python build.py --next-id <měřítko>`, soubor `content/products/<kód>.json` podle vzoru existujícího, fotky do `media/products/` jako `<kód>-<číslo>.jpg`.
 - Nepoužívaný výrobek se nemaže, ale nastaví se `"published": false`.
-- Železnice: předpona kódu = měřítko. Každé měřítko se čísluje zvlášť, výrobky jsou samostatné (nic se nesdílí mezi měřítky).
+- Železnice: předpona kódu = měřítko. Výrobky 001–008 se číslovaly zvlášť v měřítkách. **Od 009 výš je číslo jedním výrobkem ve všech měřítkách** (`n-009`, `h0-009`, `tt-009`), soubory, fotky a texty jsou ale v každém měřítku vlastní. Čísla bez výrobku v měřítku zůstávají prázdná.
 - Kategorie = druh výrobku (jedna). Osvětlení je štítek `lighting` („S osvětlením“), ne kategorie.
 - Cena: konečná, prázdná = „Cena na dotaz“, jednotka `ks` nebo `balení`; cena nahoře a v jediné variantě se shodují.
 - Kontakt, `price_notice` a blok `seller` (prodávající, zatím prázdný) jsou jen v `content/site.json`. Nic z toho nepište natvrdo do šablon.
