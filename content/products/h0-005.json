@@ -1,8 +1,10 @@
 {
+  "code": "h0-005",
   "title": "Lampa pouliční",
   "section": "zeleznice",
   "scale": "h0",
   "tags": [
+    "props",
     "lighting"
   ],
   "summary": "Pouliční lampa s osvětlením přes optické vlákno — výměna LED bez demontáže celé lampy.",

@@ -60,10 +60,40 @@ Token je uložený jen v prohlížeči, kde ses přihlásil. Nikam ho nezapisuj 
 
 ## Přidání výrobku
 1. kutilskykoutek.cz/admin → **Výrobky → Nový**.
-2. Vyplnit název, sekci, **měřítko** (u železnice povinné), kategorie.
+2. Vyplnit **Kód výrobku** (viz Pravidla níže), název, sekci, **měřítko** (u železnice povinné), kategorii.
 3. Nahrát fotky – první fotka je hlavní. Fotky se při nahrání převedou na WebP (max. 2048 px), zmenšeniny vytvoří web sám.
 4. Krátký popis (karta), popis na detailu, cenu nebo varianty. Prázdná cena = „Cena na dotaz“.
 5. **Publish** – za 1–2 minuty je výrobek na webu.
+
+## Pravidla
+
+Pravidla hlídá `build.py`: porušení kódu výrobku web nesestaví (zůstane běžet předchozí verze), ostatní věci jen vypíše jako upozornění.
+
+**1. Kód výrobku** (= název souboru `content/products/<kód>.json` = adresa stránky)
+- Tvar `předpona-číslo`, třímístné číslo: `n-010`, `tt-009`, `h0-007`. U železnice je předpona vždy měřítko.
+- Číslování je zvlášť v každém měřítku, každý výrobek je samostatný (vlastní model, fotky, texty). Stejný výrobek v jiném měřítku má tedy jiné číslo.
+- Další volné číslo: `python build.py --next-id n` (počítá i s dříve smazanými výrobky, je-li dostupná historie gitu). V administraci je to nejvyšší číslo v seznamu + 1.
+- Kód se **nikdy nemění a nepoužívá znovu**. Adresa stránky se po zveřejnění měnit nesmí (GitHub Pages neumí přesměrování).
+- Výrobek, který už se nenabízí, **nemažte** – vypněte **Zveřejněno**. Kód zůstane obsazený.
+- Nové sekce (např. litofanie) dostanou vlastní předponu (např. `lit-001`) se stejným pravidlem.
+
+**2. Kategorie a štítky**
+- Výrobek má jednu kategorii (druh výrobku): Budovy, Doplňky a rekvizity, Kolejová infrastruktura (dále Vegetace a terén, Vozidla; u 3D tisků Tematické, Užitkové).
+- Osvětlení **není kategorie**, ale štítek **S osvětlením**. Dává se výrobku z jakékoli kategorie, který je osvětlený nebo se s osvětlením dodává (např. stavební buňky, pouliční lampa).
+- Nové kategorie se přidávají vždy na dvou místech: `TAGS` v `build.py` a volby v `admin/config.yml`.
+
+**3. Ceny**
+- Cena je vždy konečná (nejsme plátci DPH). Větu o cenách ve vlastní patičce a u tlačítka Poptat řídí `price_notice` v `content/site.json`.
+- Tři režimy: prázdná cena = „Cena na dotaz“, cena za kus (jednotka `ks`), cena za balení (jednotka `balení`, počet kusů v názvu varianty, např. „20 ks“).
+- Cena nahoře (karta) a cena v jediné variantě se musí shodovat, jinak build vypíše upozornění.
+
+**4. Pořadí** – pole `Pořadí` (`order`), menší číslo = výš. Pořadí je společné pro celý web, každé číslo jen jednou.
+
+**5. Jazyk** – texty webu česky. Názvy souborů, složek a kódu bez diakritiky.
+
+**6. Kontakt a prodávající** – e-mail, věta o cenách a blok **Prodávající** (jméno, IČO, adresa) jsou jen v `content/site.json` (v administraci: Nastavení webu). Blok Prodávající je prázdný; po zřízení živnosti ho vyplňte a objeví se v patičce.
+
+**7. Fotky** – originály v `media/products/`, pojmenované `<kód>-<číslo>.jpg` (např. `n-010-1.jpg`). První fotka je hlavní.
 
 ## Náhled na vlastním počítači
 Potřeba Python 3:

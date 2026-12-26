@@ -328,6 +328,7 @@ a.circle:hover .circle__img img { transform: scale(1.05); }
   transition: border-color 0.18s, color 0.18s, background 0.18s;
 }
 .filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.filters__sep { width: 1px; background: var(--border); margin: 0 0.35rem; align-self: stretch; }
 .filter-btn.active {
   background: var(--metal);
   border-color: var(--steel-dark);
@@ -488,6 +489,7 @@ a.circle:hover .circle__img img { transform: scale(1.05); }
   color: var(--text-muted);
 }
 .empty-state a { color: var(--accent); }
+.empty-state.is-hidden { display: none; }
 
 /* ─── Detail výrobku ────────────────────────────── */
 .product-detail {
