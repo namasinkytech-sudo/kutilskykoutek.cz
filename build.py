@@ -406,8 +406,11 @@ def build_redirects(env, products):
     }
     # Starý web znal jen výrobky do nejvyššího čísla v měřítku (OLD_SITE_MAX) se starými kódy. Po přečíslování (legacy_code) vede
     # stará adresa na výrobek, který ten kód dnes nese pod novým.
+    legacy_codes = {p["legacy_code"] for p in products if p.get("legacy_code")}
     for p in products:
         prefix, number = p["id"].rsplit("-", 1)
+        if not p.get("legacy_code") and p["id"] in legacy_codes:
+            continue  # kód uvolněný přečíslováním, dnes nový výrobek (na starém webu nebyl)
         old_code = p.get("legacy_code") or (p["id"] if int(number) <= OLD_SITE_MAX.get(prefix, 0) else "")
         if not old_code or old_code.split("-")[0] not in OLD_SITE_MAX:
             continue
