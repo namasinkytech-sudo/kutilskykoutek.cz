@@ -180,11 +180,18 @@ def load():
 
 
 def next_id(prefix):
-    """Další volné číslo pro předponu (n, tt, h0…): nejvyšší číslo + 1.
+    """Další volný kód pro předponu (n, tt, h0…).
 
-    Počítá i s výrobky, které už byly smazány (z historie gitu, je-li k dispozici),
-    aby se číslo nikdy nepoužilo znovu."""
-    stems = {f.stem for f in (CONTENT / "products").glob(f"{prefix}-*.json")}
+    U měřítek železnice je číslo od 009 výš jedním výrobkem ve všech měřítkách, proto se
+    bere nejvyšší číslo ze všech měřítek + 1 (starší výrobky 001–008 se číslovaly zvlášť).
+    Jiné předpony (např. lit) se čísluje samostatně. Počítá i s výrobky, které už byly
+    smazány (z historie gitu, je-li k dispozici), aby se číslo nikdy nepoužilo znovu."""
+    try:
+        scale_ids = {s["id"] for s in json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))["scales"]}
+    except (OSError, ValueError, KeyError):
+        scale_ids = set()
+    prefixes = scale_ids if prefix in scale_ids else {prefix}
+    stems = {f.stem for f in (CONTENT / "products").glob("*.json")}
     try:
         out = subprocess.run(
             ["git", "log", "--all", "--name-only", "--format=", "--", "content/products"],
@@ -193,7 +200,7 @@ def next_id(prefix):
     except (OSError, subprocess.SubprocessError):
         pass
     nums = [int(s.rsplit("-", 1)[1]) for s in stems
-            if ID_RE.match(s) and s.rsplit("-", 1)[0] == prefix]
+            if ID_RE.match(s) and s.rsplit("-", 1)[0] in prefixes]
     return f"{prefix}-{max(nums, default=0) + 1:03d}"
 
 

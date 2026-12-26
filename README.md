@@ -71,8 +71,8 @@ Pravidla hlídá `build.py`: porušení kódu výrobku web nesestaví (zůstane 
 
 **1. Kód výrobku** (= název souboru `content/products/<kód>.json` = adresa stránky)
 - Tvar `předpona-číslo`, třímístné číslo: `n-010`, `tt-009`, `h0-007`. U železnice je předpona vždy měřítko.
-- Číslování je zvlášť v každém měřítku, každý výrobek je samostatný (vlastní model, fotky, texty). Stejný výrobek v jiném měřítku má tedy jiné číslo.
-- Další volné číslo: `python build.py --next-id n` (počítá i s dříve smazanými výrobky, je-li dostupná historie gitu). V administraci je to nejvyšší číslo v seznamu + 1.
+- **Číslování železnice:** výrobky 001–008 se číslovaly zvlášť v každém měřítku (např. europaleta je `h0-003`, `n-005`, `tt-004`) a jejich kódy zůstávají. **Od 009 výš je číslo jedním výrobkem ve všech měřítkách** (tunelový portál = `n-009`, `h0-009`, `tt-009`). Každé měřítko má přesto vlastní soubor, fotky a texty. Čísla bez výrobku v daném měřítku (např. `h0-007`, `h0-008`) zůstávají nepoužitá.
+- Další volný kód nového výrobku: `python build.py --next-id n` (vrací nejvyšší číslo ze všech měřítek + 1; stejné číslo použijte i v ostatních měřítkách, pokud výrobek v nich vznikne; počítá i s dříve smazanými výrobky, je-li dostupná historie gitu). V administraci je to nejvyšší číslo v seznamu + 1.
 - Kód se **nikdy nemění a nepoužívá znovu**. Adresa stránky se po zveřejnění měnit nesmí (GitHub Pages neumí přesměrování).
 - Výrobek, který už se nenabízí, **nemažte** – vypněte **Zveřejněno**. Kód zůstane obsazený.
 - Nové sekce (např. litofanie) dostanou vlastní předponu (např. `lit-001`) se stejným pravidlem.

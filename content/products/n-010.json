@@ -1,0 +1,29 @@
+{
+  "code": "n-010",
+  "title": "Ruina věže",
+  "section": "zeleznice",
+  "scale": "n",
+  "tags": [
+    "buildings"
+  ],
+  "summary": "Ruina kamenné věže s dochovaným točitým schodištěm — dominanta kopce nebo skály u trati. Tisknuté z PLA.",
+  "description": "Ruina kamenné věže s dochovaným točitým schodištěm uvnitř a otevřenou stěnou.\n\nVhodná jako dominanta kopce nebo skály u trati. Tisknuté z PLA, vhodné pro přebarvení a detailování kamene.",
+  "meta_description": "3D tisknutá ruina věže pro modelovou železnici N 1:160. Dominanta kopce nebo skály u trati.",
+  "price": "",
+  "price_note": "",
+  "variants": [
+    {
+      "group": "",
+      "items": [
+        {
+          "name": "Ruina věže",
+          "price": "",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
+  "photos": [],
+  "published": false,
+  "order": 27
+}
