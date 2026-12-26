@@ -11,7 +11,18 @@
   "meta_description": "3D tisknutá ruina věže pro modelovou železnici TT 1:120. Dominanta kopce nebo skály u trati.",
   "price": "",
   "price_note": "",
-  "variants": [],
+  "variants": [
+    {
+      "group": "",
+      "items": [
+        {
+          "name": "Ruina věže",
+          "price": "",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
   "photos": [],
   "published": false,
   "order": 29

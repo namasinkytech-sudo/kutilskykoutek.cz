@@ -11,7 +11,18 @@
   "meta_description": "3D tisknutý tunelový portál pro modelovou železnici TT 1:120. Vhodný pro skalní průjezdy a horské tratě.",
   "price": "",
   "price_note": "",
-  "variants": [],
+  "variants": [
+    {
+      "group": "",
+      "items": [
+        {
+          "name": "Tunelový portál",
+          "price": "",
+          "unit": "ks"
+        }
+      ]
+    }
+  ],
   "photos": [],
   "published": false,
   "order": 25
