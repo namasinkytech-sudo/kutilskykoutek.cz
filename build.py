@@ -160,6 +160,7 @@ def load():
             error(f"{f.name}: předpona kódu musí odpovídat měřítku '{p['scale']}'")
 
         if not p.get("published", True):
+            HIDDEN_PRODUCTS.append(p)
             continue
         if p.get("section") not in sections:
             warn(f"{f.name}: neznámá sekce '{p.get('section')}' – výrobek přeskočen")
@@ -386,6 +387,10 @@ def build(make_redirects=False):
     return 0
 
 
+# Skryté výrobky (published: false). Nemají vlastní stránku, ale jejich staré adresy ze starého webu
+# se přesměrují aspoň na výpis měřítka.
+HIDDEN_PRODUCTS = []
+
 # Nejvyšší číslo výrobku, které mělo stránku na starém webu namasinky.tech (podle měřítka).
 OLD_SITE_MAX = {"n": 9, "tt": 8, "h0": 6}
 
@@ -418,6 +423,19 @@ def build_redirects(env, products):
         if key in mapping:
             error(f"přesměrování: starý kód {old_code} má víc výrobků ({p['id']})")
         mapping[key] = p["url"]
+    # Skrytý výrobek: stará adresa vede na výpis měřítka, ne do prázdna.
+    for p in HIDDEN_PRODUCTS:
+        code = p.get("code", "")
+        old_code = p.get("legacy_code") or code
+        prefix, _, number = old_code.rpartition("-")
+        if not (number.isdigit() and prefix in OLD_SITE_MAX and int(number) <= OLD_SITE_MAX[prefix]):
+            continue
+        if not p.get("legacy_code") and code in legacy_codes:
+            continue
+        key = f"products/{old_code}/index.html"
+        if key in mapping:
+            error(f"přesměrování: starý kód {old_code} má víc výrobků ({code})")
+        mapping[key] = f"/zeleznice/{prefix}/"
     tpl = env.get_template("redirect.html")
     for old, new in mapping.items():
         dst = out / old
