@@ -23,7 +23,12 @@
       ]
     }
   ],
-  "photos": [],
+  "photos": [
+    "/media/products/tt-004-1.jpg",
+    "/media/products/tt-004-2.jpg",
+    "/media/products/tt-004-3.jpg",
+    "/media/products/tt-004-4.jpg"
+  ],
   "published": true,
   "order": 30
 }

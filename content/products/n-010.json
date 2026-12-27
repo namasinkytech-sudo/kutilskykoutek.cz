@@ -23,7 +23,10 @@
       ]
     }
   ],
-  "photos": [],
+  "photos": [
+    "/media/products/n-010-1.jpg",
+    "/media/products/n-010-2.jpg"
+  ],
   "published": true,
   "order": 27
 }
